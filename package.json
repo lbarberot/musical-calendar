@@ -1,0 +1,47 @@
+{
+  "name": "calendrier-musical-2025",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "build:app": "nuxt build",
+    "dev": "nuxt dev",
+    "start": "node .output/server/index.mjs",
+    "start:prod": "prisma generate && prisma db push && node .output/server/index.mjs",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate deploy",
+    "prisma:studio": "prisma studio",
+    "postinstall": "prisma generate"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "dependencies": {
+    "@nuxtjs/color-mode": "^3.5.2",
+    "@nuxtjs/google-fonts": "^3.2.0",
+    "@pinia/nuxt": "^0.8.0",
+    "@prisma/client": "^6.11.0",
+    "@sidebase/nuxt-auth": "^0.9.4",
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^17.2.3",
+    "js-cookie": "^3.0.5",
+    "jsonwebtoken": "^9.0.2",
+    "nuxt": "^3.14.1592",
+    "pinia": "^2.2.8",
+    "prisma": "^6.19.0",
+    "vue": "^3.5.13",
+    "zod": "^3.25.68"
+  },
+  "devDependencies": {
+    "@fortawesome/free-regular-svg-icons": "^6.6.0",
+    "@fortawesome/free-solid-svg-icons": "^6.6.0",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/js-cookie": "^3.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@vesp/nuxt-fontawesome": "^1.0.4",
+    "sass": "^1.77.8",
+    "typescript": "^5.3.3"
+  }
+}

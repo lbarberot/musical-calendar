@@ -1,0 +1,20 @@
+#users {
+  .main {
+    overflow: hidden;
+  }
+
+  .main__content {
+    display: grid;
+    overflow: hidden;
+    grid-template-rows: min-content 1fr;
+    gap: 1rem;
+  }
+
+  .list_users {
+    align-self: flex-start;
+  }
+
+  .users-filters {
+    // margin-left: auto;
+  }
+}

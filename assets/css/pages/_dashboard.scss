@@ -1,0 +1,45 @@
+@use "../utils/breakpoints" as bp;
+@use "../utils/mixins" as mx;
+
+#global.page-dashboard {
+  .global__content {
+    grid-template-rows: auto;
+  }
+}
+
+.btn-change-layout {
+  width: 3.75rem;
+  height: 3.75rem;
+  @include mx.glass($radius: 50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+
+  &.--list {
+    svg {
+      transform: rotate(180deg);
+    }
+  }
+
+  svg {
+    width: 15px;
+    transition: var(--transition);
+  }
+
+  &:is(:hover, :focus-visible) {
+    background: var(--color-light-t80);
+  }
+}
+
+@media (max-width: bp.$desktop) {
+  .btn-change-layout {
+    display: none;
+  }
+}
+
+@media (max-width: bp.$tablet) {
+}
+
+@media (max-width: bp.$mobile) {
+}

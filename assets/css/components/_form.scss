@@ -1,0 +1,253 @@
+@use "../utils/mixins" as mx;
+
+::placeholder {
+  color: inherit;
+}
+
+.form_message {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  padding: 0.75rem 1rem 0.75rem 0.75rem;
+  background: var(--color-light-t90);
+  border-radius: var(--small-radius);
+
+  svg {
+    width: 20px;
+    padding: 10px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.3);
+  }
+
+  &.--error {
+    background: var(--color-danger);
+  }
+
+  &.--success {
+    background: var(--color-primary);
+  }
+
+  &.--warning {
+    background: var(--color-warning);
+  }
+
+  &.--info {
+    background: var(--color-primary);
+  }
+}
+
+form {
+  width: 100%;
+  display: grid;
+  gap: 1rem;
+}
+
+fieldset {
+  border: none;
+  padding: 0;
+}
+
+.form-field {
+  position: relative;
+  display: grid;
+  gap: 0.25rem;
+  width: 100%;
+
+  &.submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    width: auto;
+  }
+}
+
+.form-field_inner {
+  & + .form-field_inner {
+    margin-top: 1rem;
+  }
+
+  label {
+    margin: 0;
+  }
+
+  &.radio,
+  &.checkbox {
+    label {
+      padding-left: 24px;
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: 4px;
+        left: 5px;
+        width: 8px;
+        height: 8px;
+        border-radius: var(--radius);
+        background: var(--background-4);
+        box-shadow: 0 0 0 4px var(--background-4);
+      }
+    }
+
+    input {
+      position: absolute;
+      top: -9999px;
+    }
+
+    &:has(:checked) label {
+      &::before {
+        background: var(--primary);
+      }
+    }
+  }
+
+  &.radio {
+    label {
+      &::before {
+        border-radius: 50%;
+      }
+    }
+  }
+}
+
+label,
+legend {
+  display: block;
+  cursor: pointer;
+}
+
+input {
+  &[disabled] {
+    color: var(--invert_4) !important;
+  }
+}
+
+input:is([type="text"], [type="password"], [type="file"], [type="email"]),
+select,
+textarea {
+  display: block;
+  width: 100%;
+  border: none;
+  padding: 1rem;
+  transition: var(--transition);
+  font-family: inherit;
+  border-radius: var(--small-radius);
+  background: var(--color-light-t80);
+
+  + label {
+    position: absolute;
+    left: -9999rem;
+    font-size: 0.85rem;
+    padding-left: 0.5rem;
+    order: -1;
+  }
+
+  &[disabled] {
+    background: var(--color-dark-t80);
+    border-color: var(--color-dark-t90);
+    opacity: 0.6;
+  }
+
+  &:is(:focus-visible) {
+    background: var(--color-light-t70);
+    border-color: var(--color-light-t80);
+  }
+}
+
+textarea {
+  height: 160px;
+  resize: none;
+  overflow: hidden;
+  padding-bottom: 32px;
+
+  &:has(~ .counter) {
+    border-bottom-right-radius: 0;
+  }
+}
+
+.counter {
+  position: absolute;
+  bottom: 4px;
+  right: 10px;
+  text-align: right;
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+select {
+  color: var(--text);
+
+  option {
+    color: #000000;
+  }
+}
+
+.form-field:has(input[type="file"]) {
+  label {
+    position: relative;
+    top: auto;
+    left: auto;
+
+    &::before {
+      content: "+";
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.5rem;
+      text-align: center;
+      bottom: 10px;
+      width: 60px;
+      height: 60px;
+      color: var(--invert_5);
+      border: 1px dashed var(--invert_3);
+      border-radius: var(--big-radius);
+    }
+
+    &::after {
+      content: "";
+      display: block;
+      width: 100%;
+      height: 80px;
+      border-radius: var(--big-radius);
+      margin-top: 1rem;
+      background: var(--background-1);
+    }
+  }
+
+  input[type="file"] {
+    position: absolute;
+    left: -9999rem;
+  }
+}
+
+input[type="submit"],
+.submit {
+  @include mx.button;
+
+  &.delete {
+    background: var(--error);
+
+    &:is(:hover, :focus-visible) {
+      background: var(--error-hover);
+    }
+  }
+}
+
+.form_infos_sup {
+  font-size: 0.875em;
+  color: var(--invert_5);
+}
+
+.submit_container {
+  input[type="submit"],
+  .submit {
+    width: 100%;
+  }
+}

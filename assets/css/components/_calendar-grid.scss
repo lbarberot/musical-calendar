@@ -1,0 +1,111 @@
+.calendar {
+  &.--list {
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+  }
+
+  &.--grid {
+    grid-template-areas:
+      "a b b c d e e v"
+      "g g h h d e e f"
+      "j k h h s q l l"
+      "j m n o p q w x"
+      "r r n t u u i x";
+
+    #day_1 {
+      grid-area: j;
+    }
+
+    #day_2 {
+      grid-area: b;
+    }
+
+    #day_3 {
+      grid-area: q;
+    }
+
+    #day_4 {
+      grid-area: k;
+    }
+
+    #day_5 {
+      grid-area: o;
+    }
+
+    #day_6 {
+      grid-area: e;
+    }
+
+    #day_7 {
+      grid-area: n;
+    }
+
+    #day_8 {
+      grid-area: i;
+    }
+
+    #day_9 {
+      grid-area: x;
+    }
+
+    #day_10 {
+      grid-area: f;
+    }
+
+    #day_11 {
+      grid-area: w;
+    }
+
+    #day_12 {
+      grid-area: r;
+    }
+
+    #day_13 {
+      grid-area: p;
+    }
+
+    #day_14 {
+      grid-area: d;
+    }
+
+    #day_15 {
+      grid-area: g;
+    }
+
+    #day_16 {
+      grid-area: v;
+    }
+
+    #day_17 {
+      grid-area: l;
+    }
+
+    #day_18 {
+      grid-area: t;
+    }
+
+    #day_19 {
+      grid-area: s;
+    }
+
+    #day_20 {
+      grid-area: u;
+    }
+
+    #day_21 {
+      grid-area: m;
+    }
+
+    #day_22 {
+      grid-area: c;
+    }
+
+    #day_23 {
+      grid-area: a;
+    }
+
+    #day_24 {
+      grid-area: h;
+    }
+  }
+}

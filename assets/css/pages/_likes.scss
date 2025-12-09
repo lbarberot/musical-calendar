@@ -1,0 +1,215 @@
+@use "../utils/mixins" as mx;
+
+.page-likes {
+  .main__top_extra {
+    display: flex;
+    gap: 0.5rem;
+
+    .switch-toggle {
+      width: 4rem;
+      height: 2rem;
+      justify-content: space-between;
+      padding: 0.5rem;
+      border-radius: 100vw;
+      position: relative;
+
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        height: 100%;
+        top: 0;
+        left: 0;
+        border-radius: inherit;
+        transition: var(--transition);
+      }
+
+      &::before {
+        width: 50%;
+        background: var(--color-light);
+      }
+
+      &::after {
+        width: 100%;
+        background: var(--switch-color);
+        z-index: -1;
+        opacity: 0.8;
+      }
+
+      svg {
+        position: absolute;
+        top: 50%;
+        left: 12.5%;
+        translate: 0 -50%;
+        width: 25%;
+        height: 1rem;
+        z-index: 1;
+        transition: var(--transition);
+        color: var(--switch-color);
+
+        path {
+          width: 1rem;
+        }
+      }
+
+      &.likes {
+        --switch-color: var(--color-fourth);
+
+        [data-icon="star"] {
+          opacity: 0;
+        }
+      }
+
+      &.highlights {
+        --switch-color: var(--color-third);
+
+        &::before {
+          left: 50%;
+        }
+
+        svg {
+          left: 62.5%;
+        }
+
+        [data-icon="heart"] {
+          opacity: 0;
+        }
+      }
+    }
+
+    .main__navigation_button {
+      svg {
+        width: 0.875rem;
+        aspect-ratio: 1;
+      }
+
+      &:has([data-icon="heart"]) {
+        color: var(--color-fourth);
+        background: var(--color-fourth-t90);
+        border-color: var(--color-fourth);
+
+        &:is(.active) {
+          background: var(--color-fourth);
+          color: var(--color-light);
+        }
+      }
+
+      &:has([data-icon="star"]) {
+        color: var(--color-third);
+        background: var(--color-third-t90);
+        border-color: var(--color-third);
+
+        &:is(.active) {
+          background: var(--color-third);
+          color: var(--color-light);
+        }
+      }
+    }
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 3rem;
+
+    svg {
+      font-size: 3rem;
+      opacity: 0.3;
+      margin-bottom: 1rem;
+    }
+  }
+
+  .interaction-item {
+    margin-bottom: 1rem;
+    padding: 1rem;
+
+    &.--highlight {
+      border-left: 3px solid var(--color-highlight);
+    }
+
+    .item-content {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .item-thumbnail {
+      position: relative;
+      width: 200px;
+      flex-shrink: 0;
+
+      img {
+        width: 100%;
+        border-radius: 0.5rem;
+      }
+
+      .day-badge {
+        position: absolute;
+        top: 0.5rem;
+        right: 0.5rem;
+        background: rgba(0, 0, 0, 0.8);
+        padding: 0.25rem 0.5rem;
+        border-radius: 0.25rem;
+        font-size: 0.875rem;
+        font-weight: bold;
+
+        &.--highlight {
+          background: var(--color-highlight);
+          color: white;
+        }
+      }
+    }
+
+    .item-info {
+      flex: 1;
+
+      h3 {
+        margin: 0 0 0.5rem;
+        font-size: 1.25rem;
+
+        a {
+          text-decoration: none;
+          &:hover {
+            text-decoration: underline;
+          }
+        }
+      }
+
+      .author {
+        margin: 0 0 0.5rem;
+        opacity: 0.8;
+        font-size: 0.9rem;
+      }
+
+      .item-stats {
+        display: flex;
+        gap: 1rem;
+        margin: 0.5rem 0;
+
+        span {
+          display: flex;
+          align-items: center;
+          gap: 0.25rem;
+        }
+      }
+
+      .date {
+        margin: 0.5rem 0 0;
+        font-size: 0.875rem;
+        opacity: 0.6;
+      }
+    }
+
+    .item-actions {
+      .button {
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        cursor: pointer;
+        transition: all 0.3s;
+
+        &.--danger:hover {
+          background: rgba(255, 0, 0, 0.2);
+        }
+      }
+    }
+  }
+}

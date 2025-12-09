@@ -1,0 +1,229 @@
+@use "../utils/mixins" as mx;
+
+.music {
+  height: 100%;
+  display: grid;
+  grid-template-rows: 1fr auto;
+
+  &.--hasMusic {
+    gap: 1rem;
+  }
+
+  &__video {
+    border-radius: var(--small-radius);
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+
+    iframe {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      width: calc(100% - 2rem);
+      height: calc(100% - 2rem);
+      object-fit: cover;
+      border-radius: var(--small-radius);
+    }
+  }
+
+  &__empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__bottom {
+    display: grid;
+    align-items: center;
+    gap: 1rem;
+    grid-template-columns: max-content auto;
+    position: relative;
+  }
+
+  &__infos {
+    @include mx.glass;
+    display: grid;
+    gap: 1rem;
+    align-items: center;
+    grid-template-columns: auto 1fr;
+    padding: 0.75rem 2rem 0.75rem 0.75rem;
+    border-radius: var(--big-radius);
+    transition: var(--transition);
+    position: relative;
+
+    &_img {
+      order: -1;
+      width: 3.75rem;
+      height: 3.75rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      background: var(--color-light-t80);
+      border-radius: 50%;
+      overflow: hidden;
+
+      img {
+        width: 80%;
+        height: 80%;
+      }
+    }
+
+    &_txt {
+      a {
+        &::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+        }
+      }
+
+      .author {
+        font-size: 0.875rem;
+      }
+    }
+
+    &:is(:hover, :focus-within) {
+      background: var(--color-light-t80);
+    }
+  }
+
+  &__actions {
+    display: flex;
+    gap: 1rem;
+
+    button {
+      @include mx.glass($radius: 50%);
+      width: 3.75rem;
+      height: 3.75rem;
+      font-weight: 600;
+      display: grid;
+      gap: 0.25rem;
+      justify-content: center;
+      align-content: center;
+      text-align: center;
+      position: relative;
+
+      &:is(:hover, :focus-visible) {
+        background: var(--color-light-t80);
+      }
+
+      &.likes {
+        &.--act {
+          background: var(--color-fourth);
+          border-color: var(--color-fourth-t80);
+
+          &:is(:hover, :focus-visible) {
+            background: var(--color-fourth-d10);
+          }
+        }
+      }
+
+      &.highlights {
+        &::before {
+          content: "";
+          position: absolute;
+          left: 50%;
+          top: 50%;
+          translate: -50% -50%;
+          width: calc(100% + 5px);
+          height: calc(100% + 5px);
+          border-radius: inherit;
+          background: var(--color-third-t50);
+          transition: var(--transition);
+          animation: pulse infinite 3s linear;
+          z-index: -1;
+          opacity: 0;
+        }
+
+        &.--act {
+          background: var(--color-third);
+          border-color: var(--color-third-t80);
+
+          &::before {
+            opacity: 1;
+            animation: pulse infinite 3s linear;
+          }
+
+          &:is(:hover, :focus-visible) {
+            background: var(--color-third-d10);
+          }
+        }
+
+        @keyframes pulse {
+          0%,
+          100% {
+            scale: 1.1;
+          }
+
+          50% {
+            scale: 1.2;
+          }
+        }
+      }
+
+      &.comment {
+        &.--act {
+          background: var(--color-light);
+          border-color: var(--color-light-t70);
+          color: var(--color-dark-t20);
+
+          &:is(:hover, :focus-visible) {
+            background: var(--color-light-t20);
+          }
+        }
+      }
+
+      svg {
+        width: 1rem;
+      }
+    }
+  }
+
+  &__comment {
+    position: absolute;
+    bottom: calc(100% - 0.5rem);
+    left: 0;
+    opacity: 0;
+    translate: 0 1rem;
+    padding: 1rem 2rem;
+    border-radius: var(--small-radius);
+    background: var(--color-light);
+    color: var(--color-dark-t20);
+    box-shadow: var(--shadow);
+    align-items: center;
+    max-width: 400px;
+    transition: opacity 0.2s ease-in-out, translate 0.2s ease-in-out;
+
+    p {
+      font-style: italic;
+      font-size: 0.85rem;
+
+      &::before {
+        content: "«";
+        display: inline-block;
+        margin-right: 0.25rem;
+      }
+      &::after {
+        content: "»";
+        display: inline-block;
+        margin-left: 0.25rem;
+      }
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: calc(0.75rem + 1.25rem);
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-top: 10px solid var(--color-light);
+    }
+
+    &.--act {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+}

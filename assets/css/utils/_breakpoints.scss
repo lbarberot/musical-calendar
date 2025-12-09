@@ -1,0 +1,11 @@
+$mobile: 575px;
+$tablet: 767px;
+$desktop: 1199px;
+$desktop-large: 1399px;
+
+$breakpoints: (
+  "xl": $desktop-large,
+  "l": $desktop,
+  "m": $tablet,
+  "s": $mobile,
+);

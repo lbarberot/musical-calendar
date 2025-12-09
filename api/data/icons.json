@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "icon": "icons"
+  },
+  {
+    "id": 2,
+    "icon": "cat"
+  },
+  {
+    "id": 3,
+    "icon": "paw"
+  },
+  {
+    "id": 4,
+    "icon": "cake-candles"
+  },
+  {
+    "id": 5,
+    "icon": "holly-berry"
+  },
+  {
+    "id": 6,
+    "icon": "snowman"
+  },
+  {
+    "id": 7,
+    "icon": "mug-hot"
+  },
+  {
+    "id": 8,
+    "icon": "gift"
+  },
+  {
+    "id": 9,
+    "icon": "crown"
+  },
+  {
+    "id": 10,
+    "icon": "champagne-glasses"
+  },
+  {
+    "id": 11,
+    "icon": "wand-sparkles"
+  },
+  {
+    "id": 12,
+    "icon": "bell"
+  },
+  {
+    "id": 13,
+    "icon": "socks"
+  },
+  {
+    "id": 14,
+    "icon": "gem"
+  },
+  {
+    "id": 15,
+    "icon": "igloo"
+  },
+  {
+    "id": 16,
+    "icon": "star"
+  },
+  {
+    "id": 17,
+    "icon": "heart"
+  },
+  {
+    "id": 18,
+    "icon": "music"
+  },
+  {
+    "id": 19,
+    "icon": "snowflake"
+  },
+  {
+    "id": 20,
+    "icon": "sleigh"
+  },
+  {
+    "id": 21,
+    "icon": "cookie-bite"
+  },
+  {
+    "id": 22,
+    "icon": "candy-cane"
+  },
+  {
+    "id": 23,
+    "icon": "tree"
+  },
+  {
+    "id": 24,
+    "icon": "gifts"
+  }
+]

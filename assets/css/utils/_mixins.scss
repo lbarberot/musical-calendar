@@ -1,0 +1,63 @@
+@mixin glass(
+  $bg: light-dark(var(--color-dark-t40), var(--color-light-t90)),
+  $border: light-dark(var(--color-dark-t30), var(--color-light-t80)),
+  $blur: 4px,
+  $radius: var(--small-radius),
+  $shadow: var(--shadow)
+) {
+  background: $bg;
+  backdrop-filter: blur($blur);
+  border-radius: $radius;
+  border: 1px solid $border;
+  box-shadow: $shadow;
+}
+
+.glass {
+  @include glass;
+  padding: 1rem;
+}
+
+@mixin button(
+  $bg: var(--color-primary),
+  $radius: var(--small-radius),
+  $padding: 1rem
+) {
+  display: block;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  background: $bg;
+  border: none;
+  border-radius: $radius;
+  padding: $padding;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.button,
+.submit {
+  @include button;
+
+  svg {
+    width: 13px;
+  }
+
+  &:is(:hover, :focus-visible) {
+    background: var(--color-primary-t20);
+  }
+
+  &.--danger {
+    background: var(--color-danger);
+
+    &:is(:hover, :focus-visible) {
+      background: var(--color-danger-t20);
+    }
+  }
+
+  &[disabled] {
+    background: var(--color-primary-t40);
+    opacity: 0.6;
+    cursor: default;
+  }
+}

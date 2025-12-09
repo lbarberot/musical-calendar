@@ -1,0 +1,106 @@
+@use "./breakpoints" as bp;
+
+.auth {
+  body {
+    padding-left: 0 !important;
+  }
+
+  .login_template {
+    justify-content: center;
+
+    .login_background {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: #04211f;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.3;
+      }
+    }
+
+    .login_container {
+      width: 80%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgb(var(--background));
+      max-width: 500px;
+
+      form {
+        padding: 0;
+        background: none;
+      }
+
+      .login_box {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 32px 64px;
+        gap: 32px;
+
+        .hint {
+          color: var(--invert_5);
+          text-align: center;
+          width: 100%;
+
+          button {
+            color: var(--primary);
+
+            &:is(:hover, :focus-visible) {
+              color: var(--primary-hover);
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: bp.$tablet) {
+  .auth {
+    .login_template {
+      align-items: center;
+
+      .login_background {
+        img {
+          opacity: 0.1;
+        }
+      }
+
+      .login_container {
+        max-width: 460px;
+        width: 100%;
+        border-radius: var(--small-radius);
+
+        .login_box {
+          padding: 64px;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: bp.$mobile) {
+  .auth {
+    .login_template {
+      padding: 1rem;
+
+      .login_container {
+        max-width: 100%;
+
+        .login_box {
+          padding: 32px;
+        }
+      }
+    }
+  }
+}

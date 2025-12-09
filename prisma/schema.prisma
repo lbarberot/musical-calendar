@@ -1,0 +1,70 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  musics     Music[]
+  sessions   Session[]
+  likes      Like[]
+  highlights Highlight[]
+}
+
+model Music {
+  id              Int      @id @default(autoincrement())
+  title           String
+  youtubeUrl      String
+  comment         String?
+  day             Int
+  userId          Int
+  user            User     @relation(fields: [userId], references: [id])
+  createdAt       DateTime @default(now())
+
+  likes      Like[]
+  highlights Highlight[]
+  
+  likesCount      Int      @default(0)
+  highlightsCount Int      @default(0)
+}
+
+model Like {
+  id        String   @id @default(cuid())
+  user      User     @relation(fields: [userId], references: [id])
+  userId    Int
+  music     Music    @relation(fields: [musicId], references: [id])
+  musicId   Int
+  createdAt DateTime @default(now())
+
+  @@unique([userId, musicId])
+}
+
+model Highlight {
+  id        String   @id @default(cuid())
+  user      User     @relation(fields: [userId], references: [id])
+  userId    Int
+  music     Music    @relation(fields: [musicId], references: [id])
+  musicId   Int
+  day       Int
+  createdAt DateTime @default(now())
+
+  @@unique([userId, day])
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+}

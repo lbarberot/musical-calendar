@@ -1,0 +1,64 @@
+html {
+  --color-light: #ffffff;
+  --color-dark: #000000;
+
+  --color-shade-light: light-dark(var(--color-light), var(--color-dark));
+  --color-shade-dark: light-dark(var(--color-dark), var(--color-light));
+
+  @for $i from 1 through 9 {
+    $percent: $i * 10%;
+    --color-light-t#{$i}0: color-mix(
+      in srgb,
+      var(--color-light),
+      transparent #{$percent}
+    );
+    --color-dark-t#{$i}0: color-mix(
+      in srgb,
+      var(--color-dark),
+      transparent #{$percent}
+    );
+  }
+
+  $colors: (
+    "primary": #96b5e2,
+    "secondary": #32589d,
+    "third": #d49586,
+    "fourth": #9a92c0,
+    "fifth": #7092da,
+    "success": #499c62,
+    "warning": #d19666,
+    "danger": #ac3a3a,
+
+    "gold": #ffd700,
+    "silver": #c0c0c0,
+    "bronze": #cd7f32,
+  );
+
+  @each $name, $color in $colors {
+    --color-#{$name}: #{$color};
+
+    @for $i from 1 through 9 {
+      $percent: $i * 10%;
+      --color-#{$name}-#{$i}0: light-dark(
+        color-mix(in srgb, #{$color} #{$percent}, var(--color-shade-light)),
+        color-mix(in srgb, #{$color} #{$percent}, var(--color-shade-dark))
+      );
+
+      --color-#{$name}-l#{$i}0: color-mix(
+        in srgb,
+        #{$color},
+        white #{$percent}
+      );
+      --color-#{$name}-d#{$i}0: color-mix(
+        in srgb,
+        #{$color},
+        black #{$percent}
+      );
+      --color-#{$name}-t#{$i}0: color-mix(
+        in srgb,
+        #{$color},
+        transparent #{$percent}
+      );
+    }
+  }
+}
