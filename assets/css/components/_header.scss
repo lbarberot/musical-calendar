@@ -3,119 +3,101 @@
 
 .header {
   display: grid;
-  grid-template-rows: repeat(3, min-content);
-  align-content: center;
-  justify-items: center;
+  grid-template-rows: auto auto 1fr;
   gap: 1.5rem;
   z-index: 10;
-  height: 100%;
-  flex: 0 0 auto;
+  padding: 2rem 1.5rem;
+  // position: fixed;
+  top: 1.5rem;
+  bottom: 1.5rem;
+  // left: 0;
 
-  &__top {
-    width: 3.75rem;
-    height: 3.75rem;
-    @include mx.glass($radius: 50%);
-  }
+  .header-top {
+    width: 3rem;
+    height: 3rem;
 
-  &__main {
-    @include mx.glass($radius: 3rem);
-    border-radius: 5rem;
-  }
+    .header-avatar {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      border-radius: 50%;
+      overflow: hidden;
 
-  &__bottom {
-    width: 3.75rem;
-    height: 3.75rem;
-    @include mx.glass($radius: 50%);
-  }
+      img {
+        width: 90%;
+        height: 90%;
+        object-fit: contain;
+      }
 
-  &__avatar {
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    border-radius: 50%;
-
-    img {
-      width: 80%;
-      height: 80%;
-      object-fit: contain;
-    }
-
-    &:is(:hover, :focus-visible) {
-      background: var(--color-light-t80);
-    }
-  }
-
-  &__nav {
-    ul {
-      display: grid;
-      justify-items: center;
-      gap: 1rem;
-      padding: 1rem;
-
-      li {
-        > :is(a, button) {
-          width: 2.5rem;
-          height: 2.5rem;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          border-radius: 50%;
-          position: relative;
-
-          &.--current-day {
-            color: var(--color-primary);
-          }
-
-          svg {
-            width: 1rem;
-          }
-
-          span {
-            position: absolute;
-            white-space: nowrap;
-            left: 100%;
-            top: 50%;
-            translate: 1rem -50%;
-            opacity: 0;
-            pointer-events: none;
-            transition: var(--transition);
-            font-size: 0.85rem;
-          }
-
-          &:is(:hover, :focus-visible, .router-link-active) {
-            background: var(--color-light-t80);
-
-            &.--current-day {
-              background: var(--color-primary-t80);
-            }
-
-            span {
-              opacity: 1;
-              translate: 2rem -50%;
-            }
-          }
-        }
+      &:is(:hover, :focus-visible) {
+        background: var(--color-light-t80);
       }
     }
   }
 
-  &__logout {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
+  .header-main {
+    border-radius: 5rem;
+  }
+
+  .header-bottom {
+    display: grid;
     justify-content: center;
-    border-radius: 50%;
+    align-items: flex-end;
+    align-content: flex-end;
+  }
 
-    &:is(:hover, :focus-visible) {
-      background: var(--color-light-t80);
+  .header-nav {
+    ul {
+      display: grid;
+      justify-items: center;
+      gap: 0.5rem;
     }
+  }
 
-    svg {
-      width: 1rem;
+  .header-item {
+    > :is(a, button) {
+      width: 3rem;
+      height: 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      position: relative;
+
+      &.--current-day {
+        color: var(--color-secondary);
+      }
+
+      svg {
+        font-size: 1.5rem;
+      }
+
+      span {
+        position: absolute;
+        white-space: nowrap;
+        left: 100%;
+        top: 50%;
+        translate: 1rem -50%;
+        opacity: 0;
+        pointer-events: none;
+        transition: var(--transition);
+        font-size: 0.85rem;
+      }
+
+      &:is(:hover, :focus-visible, .router-link-active) {
+        background: var(--color-light-t80);
+
+        &.--current-day {
+          background: var(--color-secondary-t80);
+        }
+
+        span {
+          opacity: 1;
+          translate: 2rem -50%;
+        }
+      }
     }
   }
 }

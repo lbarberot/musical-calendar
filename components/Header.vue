@@ -1,8 +1,8 @@
 <template>
   <header class="header">
-    <div class="header__top">
+    <div class="header-top">
       <nuxtLink
-        class="header__avatar"
+        class="avatar"
         :to="`/users/${safeUser.id}`"
         :title="safeUser.username"
       >
@@ -15,37 +15,46 @@
       </nuxtLink>
     </div>
 
-    <div class="header__main">
-      <nav class="header__nav">
+    <div class="header-main">
+      <nav class="header-nav">
         <ul>
-          <li v-for="link in links">
+          <li v-for="link in links" class="header-item">
             <nuxtLink :to="link.url" :class="link.class" :title="link.label">
-              <fa :icon="link.icon" />
+              <Icon :icon="`${link.icon}`" />
             </nuxtLink>
-          </li>
-          <li>
-            <button @click="toggleTheme" title="Changer de thème">
-              <fa
-                v-if="isMounted"
-                :icon="colorMode.preference === 'dark' ? 'eye-slash' : 'eye'"
-              />
-              <fa v-else icon="eye" />
-            </button>
           </li>
         </ul>
       </nav>
     </div>
 
-    <div class="header__bottom">
-      <button
-        type="button"
-        class="header__logout"
-        @click="logout"
-        title="Se déconnecter"
-      >
-        <fa icon="power-off" />
-      </button>
-    </div>
+    <ul class="header-bottom">
+      <li class="header-item">
+        <nuxtLink to="" class="" title="Aide">
+          <Icon icon="question-circle-bold-duotone" />
+        </nuxtLink>
+      </li>
+      <li class="header-item">
+        <button @click="toggleTheme" title="Changer de thème">
+          <Icon
+            :icon="`${
+              colorMode.preference === 'light'
+                ? 'moon-bold-duotone'
+                : 'sun-bold-duotone'
+            }`"
+          />
+        </button>
+      </li>
+      <li class="header-item">
+        <button
+          type="button"
+          class="header-logout"
+          @click="logout"
+          title="Se déconnecter"
+        >
+          <Icon icon="power-bold-duotone" />
+        </button>
+      </li>
+    </ul>
   </header>
 </template>
 
@@ -67,31 +76,41 @@ const safeUser = computed(() => currentUser.value ?? { id: 0, username: "?" });
 
 const links = [
   {
-    label: "Calendrier",
-    icon: "calendar-days",
+    label: "Dashboard",
+    icon: "widget-add-bold-duotone",
     url: `/`,
   },
   {
+    label: "Calendrier",
+    icon: "calendar-bold-duotone",
+    url: `/calendar`,
+  },
+  {
     label: "Jour actuel",
-    icon: "calendar-day",
+    icon: "calendar-mark-bold-duotone",
     url: `/days/${currentDay.value}`,
     class: "--current-day",
   },
   {
     label: "Mes musiques",
-    icon: "music",
+    icon: "music-notes-bold-duotone",
     url: `/musics`,
     class: "add_music",
   },
   {
     label: "Mes musiques likées",
-    icon: "heart",
+    icon: "bookmark-bold-duotone",
     url: `/musics/likes`,
     class: "add_music",
   },
   {
     label: "Membres",
-    icon: "user-group",
+    icon: "users-group-rounded-bold-duotone",
+    url: `/users`,
+  },
+  {
+    label: "Classement",
+    icon: "ranking-bold-duotone",
     url: `/users`,
   },
 ];

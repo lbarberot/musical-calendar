@@ -1,6 +1,6 @@
 html {
   --color-light: #ffffff;
-  --color-dark: #000000;
+  --color-dark: #2b1b14;
 
   --color-shade-light: light-dark(var(--color-light), var(--color-dark));
   --color-shade-dark: light-dark(var(--color-dark), var(--color-light));
@@ -20,9 +20,9 @@ html {
   }
 
   $colors: (
-    "primary": #96b5e2,
-    "secondary": #32589d,
-    "third": #d49586,
+    "primary": #b02a2a,
+    "secondary": #ca9334,
+    "third": #2f6f4e,
     "fourth": #9a92c0,
     "fifth": #7092da,
     "success": #499c62,

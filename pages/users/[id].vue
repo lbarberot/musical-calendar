@@ -1,36 +1,28 @@
 <template>
   <div id="global" class="page-user">
-    <main class="global__content">
-      <div class="main__top">
-        <div class="main__top_avatar">
-          <img
-            :src="`/avatars/${currentUserData?.id}.png`"
-            width="60"
-            height="60"
-            alt=""
-          />
-        </div>
-        <h1 class="main__title">Profil de {{ currentUserData?.username }}</h1>
-        <div class="main__navigation main__top_extra">
+    <main class="main">
+      <div class="main-top">
+        <h1 class="main-title">Profil de {{ currentUserData?.username }}</h1>
+        <div class="main-navigation extra">
           <nuxtLink
             :to="`/users/${prevUser}`"
             :class="{ disabled: !isPrevUser }"
             :tabindex="isPrevUser ? null : '-1'"
             title="Utilisateur précédent"
-            class="main__navigation_button"
+            class="main-navigation_button"
           >
             <span>Précédent</span>
-            <fa icon="caret-left" />
+            <Icon icon="alt-arrow-left-bold-duotone" />
           </nuxtLink>
           <nuxtLink
             :to="`/users/${nextUser}`"
             :class="{ disabled: !isNextUser }"
             :tabindex="isNextUser ? null : '-1'"
             title="Utilisateur suivant"
-            class="main__navigation_button"
+            class="main-navigation_button"
           >
             <span>Suivant</span>
-            <fa icon="caret-right" />
+            <Icon icon="alt-arrow-right-bold-duotone" />
           </nuxtLink>
         </div>
       </div>

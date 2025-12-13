@@ -1,6 +1,49 @@
 @use "../utils/breakpoints" as bp;
 @use "../utils/mixins" as mx;
-@use "calendar-grid";
+@use "../components/calendar-grid";
+
+#global.page-calendar {
+  .main {
+    grid-template-rows: auto;
+  }
+}
+
+.btn-change-layout {
+  width: 3.75rem;
+  height: 3.75rem;
+  @include mx.glass($radius: 50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+
+  &.--list {
+    svg {
+      transform: rotate(180deg);
+    }
+  }
+
+  svg {
+    width: 15px;
+    transition: var(--transition);
+  }
+
+  &:is(:hover, :focus-visible) {
+    background: var(--color-light-t80);
+  }
+}
+
+@media (max-width: bp.$desktop) {
+  .btn-change-layout {
+    display: none;
+  }
+}
+
+@media (max-width: bp.$tablet) {
+}
+
+@media (max-width: bp.$mobile) {
+}
 
 .calendar {
   display: grid;
@@ -20,8 +63,11 @@
       height: 100%;
       position: relative;
       overflow: hidden;
-
-      @include mx.glass;
+      border-radius: var(--small-radius);
+      // @include mx.glass();
+      background: light-dark(var(--color-dark-t10), var(--color-light-t70));
+      border: 1px solid
+        light-dark(var(--color-dark-t10), var(--color-light-t80));
 
       svg {
         width: 40px;
@@ -29,24 +75,25 @@
     }
 
     > a:is(:hover, :focus-visible) {
-      scale: 0.99;
+      // scale: 0.98;
       background: light-dark(var(--color-dark-t30), var(--color-light-t60));
     }
 
     &.--disabled {
       > * {
         background: light-dark(var(--color-dark-t10), var(--color-light-t90));
-        color: light-dark(var(--color-primary-t90), var(--color-light-t60));
+        border: none;
+        color: light-dark(var(--color-primary-t90), var(--color-light-t80));
       }
     }
 
     &.--current-day {
       > * {
-        background: var(--color-primary-t40);
-        border-color: var(--color-primary);
+        background: var(--color-secondary);
+        border: none;
 
         &:is(:hover, :focus-visible) {
-          background: var(--color-primary-t20);
+          background: var(--color-secondary-t20);
         }
       }
     }

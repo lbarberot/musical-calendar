@@ -14,7 +14,7 @@ export const useGlobalStore = defineStore("global", () => {
   const user = ref<User | null>(null);
   const isAuthenticated = computed(() => !!user.value);
 
-  const currentDay = ref<number>(10);
+  const currentDay = ref<number>(9);
   const totalDays = ref(icons);
 
   // -------------------------------- //

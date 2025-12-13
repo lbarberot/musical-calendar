@@ -6,10 +6,10 @@
   grid-template-rows: 1fr auto;
 
   &.--hasMusic {
-    gap: 1rem;
+    gap: 2rem;
   }
 
-  &__video {
+  .music-video {
     border-radius: var(--small-radius);
     position: relative;
     width: 100%;
@@ -18,169 +18,159 @@
 
     iframe {
       position: absolute;
-      top: 1rem;
-      left: 1rem;
-      width: calc(100% - 2rem);
-      height: calc(100% - 2rem);
+      inset: 0;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
       border-radius: var(--small-radius);
     }
   }
 
-  &__empty {
+  .music-empty {
     display: flex;
     align-items: center;
     justify-content: center;
   }
 
-  &__bottom {
+  .music-bottom {
     display: grid;
-    align-items: center;
-    gap: 1rem;
-    grid-template-columns: max-content auto;
-    position: relative;
-  }
-
-  &__infos {
-    @include mx.glass;
-    display: grid;
-    gap: 1rem;
-    align-items: center;
-    grid-template-columns: auto 1fr;
-    padding: 0.75rem 2rem 0.75rem 0.75rem;
+    align-items: flex-start;
+    grid-template-columns: 1fr auto;
+    gap: 1.5rem;
     border-radius: var(--big-radius);
     transition: var(--transition);
     position: relative;
+    @include mx.glass();
+    padding: 2.5rem 1.5rem 1.5rem 1.5rem;
 
-    &_img {
-      order: -1;
-      width: 3.75rem;
-      height: 3.75rem;
+    .music-extra {
+      position: absolute;
+      top: 0;
+      right: 1.5rem;
+      left: 1.5rem;
+      transform: translateY(-33%);
       display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      background: var(--color-light-t80);
-      border-radius: 50%;
-      overflow: hidden;
-
-      img {
-        width: 80%;
-        height: 80%;
-      }
-    }
-
-    &_txt {
-      a {
-        &::before {
-          content: "";
-          position: absolute;
-          inset: 0;
-        }
-      }
+      align-items: center;
+      flex-flow: row wrap;
+      justify-content: space-between;
 
       .author {
         font-size: 0.875rem;
-      }
-    }
+        background: var(--color-light);
 
-    &:is(:hover, :focus-within) {
-      background: var(--color-light-t80);
-    }
-  }
+        border: 1px solid var(--color-light-t10);
+        color: var(--color-dark-t30);
+        font-weight: 600;
+        border-radius: var(--small-radius);
 
-  &__actions {
-    display: flex;
-    gap: 1rem;
+        > * {
+          display: grid;
+          align-items: center;
+          grid-template-columns: auto 1fr;
+          gap: 0.5rem;
+        }
 
-    button {
-      @include mx.glass($radius: 50%);
-      width: 3.75rem;
-      height: 3.75rem;
-      font-weight: 600;
-      display: grid;
-      gap: 0.25rem;
-      justify-content: center;
-      align-content: center;
-      text-align: center;
-      position: relative;
+        .name {
+          padding-right: 1rem;
+        }
 
-      &:is(:hover, :focus-visible) {
-        background: var(--color-light-t80);
-      }
-
-      &.likes {
-        &.--act {
-          background: var(--color-fourth);
-          border-color: var(--color-fourth-t80);
-
-          &:is(:hover, :focus-visible) {
-            background: var(--color-fourth-d10);
-          }
+        .avatar {
+          width: 34px;
+          background: var(--color-dark);
         }
       }
 
-      &.highlights {
-        &::before {
-          content: "";
-          position: absolute;
-          left: 50%;
-          top: 50%;
-          translate: -50% -50%;
-          width: calc(100% + 5px);
-          height: calc(100% + 5px);
-          border-radius: inherit;
-          background: var(--color-third-t50);
-          transition: var(--transition);
-          animation: pulse infinite 3s linear;
-          z-index: -1;
-          opacity: 0;
-        }
+      .music-actions {
+        display: flex;
+        gap: 0.5rem;
+        border-radius: var(--small-radius);
 
-        &.--act {
-          background: var(--color-third);
-          border-color: var(--color-third-t80);
-
-          &::before {
-            opacity: 1;
-            animation: pulse infinite 3s linear;
-          }
-
-          &:is(:hover, :focus-visible) {
-            background: var(--color-third-d10);
-          }
-        }
-
-        @keyframes pulse {
-          0%,
-          100% {
-            scale: 1.1;
-          }
-
-          50% {
-            scale: 1.2;
-          }
-        }
-      }
-
-      &.comment {
-        &.--act {
+        button {
+          --color: var(--color-dark);
+          display: flex;
+          align-items: center;
+          gap: 0.25rem;
           background: var(--color-light);
-          border-color: var(--color-light-t70);
-          color: var(--color-dark-t20);
+          color: var(--color-dark-t30);
+          border-radius: var(--small-radius);
+
+          padding: 0.5rem 1rem;
+          position: relative;
+          z-index: 1;
+
+          &.--act {
+            background: var(--color);
+            color: var(--color-light);
+          }
+
+          // &:not(:first-child) {
+          //   border-left: 1px solid var(--color-light-t80);
+          //   padding-left: 1rem;
+          // }
+
+          // &:not(:last-child) {
+          //   padding-right: 1rem;
+          // }
 
           &:is(:hover, :focus-visible) {
-            background: var(--color-light-t20);
+            color: var(--color-light-t30);
+          }
+
+          &.likes {
+            --color: var(--color-primary);
+            &.--act {
+              &:is(:hover, :focus-visible) {
+                // background: var(--color-fourth-d10);
+              }
+            }
+          }
+
+          &.discoveries {
+            --color: var(--color-third);
+            &.--act {
+              &:is(:hover, :focus-visible) {
+                // background: var(--color-third-d10);
+              }
+            }
+          }
+
+          &.highlights {
+            --color: var(--color-secondary);
+            &.--act {
+              &:is(:hover, :focus-visible) {
+                // background: var(--color-third-d10);
+              }
+            }
+          }
+
+          &.comment {
+            // &.--act {
+            //   background: var(--color-light);
+            //   border-color: var(--color-light-t70);
+            //   color: var(--color-dark-t20);
+
+            //   &:is(:hover, :focus-visible) {
+            //     background: var(--color-light-t20);
+            //   }
+            // }
+          }
+
+          svg {
+            // font-size: 1.5rem;
           }
         }
       }
+    }
 
-      svg {
-        width: 1rem;
-      }
+    .music-infos {
+      display: grid;
+      gap: 1rem;
+      justify-content: flex-start;
+      justify-items: flex-start;
     }
   }
 
-  &__comment {
+  .music-comment {
     position: absolute;
     bottom: calc(100% - 0.5rem);
     left: 0;
