@@ -6,11 +6,14 @@
   grid-template-rows: auto auto 1fr;
   gap: 1.5rem;
   z-index: 10;
-  padding: 2rem 1.5rem;
+  padding: 1rem;
+  margin: 1.5rem;
   // position: fixed;
-  top: 1.5rem;
-  bottom: 1.5rem;
   // left: 0;
+  background: var(--color-primary);
+  border-radius: 100vw;
+  position: relative;
+  overflow: hidden;
 
   .header-top {
     width: 3rem;
@@ -67,35 +70,64 @@
       position: relative;
 
       &.--current-day {
-        color: var(--color-secondary);
+        // color: var(--color-third);
+        // background: var(--bg-main);
+      }
+
+      span {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        right: -1rem;
+        left: 0;
+
+        background: var(--bg-main);
+        transition: var(--transition);
+        border-radius: 50vw 0 0 50vw;
+        z-index: -1;
+        translate: 100% 0;
+        scale: 0.5;
+
+        &::before,
+        &::after {
+          content: "";
+          position: absolute;
+          right: 0;
+          height: 100%;
+          width: calc(100% - 1.5rem);
+          background: transparent;
+        }
+
+        &::before {
+          bottom: 100%;
+          border-radius: 0 0 50% 0;
+          box-shadow: 0 1.5rem 0 0 var(--bg-main);
+        }
+
+        &::after {
+          top: 100%;
+          border-radius: 0 50% 0 0;
+          box-shadow: 0 -1.5rem 0 0 var(--bg-main);
+        }
       }
 
       svg {
         font-size: 1.5rem;
       }
 
-      span {
-        position: absolute;
-        white-space: nowrap;
-        left: 100%;
-        top: 50%;
-        translate: 1rem -50%;
-        opacity: 0;
-        pointer-events: none;
-        transition: var(--transition);
-        font-size: 0.85rem;
+      &:is(:hover, :focus-visible, .router-link-active) {
       }
 
-      &:is(:hover, :focus-visible, .router-link-active) {
-        background: var(--color-light-t80);
-
-        &.--current-day {
-          background: var(--color-secondary-t80);
-        }
+      &:is(.router-link-active) {
+        color: var(--color-third);
 
         span {
-          opacity: 1;
-          translate: 2rem -50%;
+          translate: 0 0;
+          scale: 1;
+        }
+
+        svg {
+          filter: drop-shadow(0 0 11px var(--color-third));
         }
       }
     }

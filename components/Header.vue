@@ -1,5 +1,6 @@
 <template>
   <header class="header">
+    <div class="active-element" />
     <div class="header-top">
       <nuxtLink
         class="avatar"
@@ -21,6 +22,8 @@
           <li v-for="link in links" class="header-item">
             <nuxtLink :to="link.url" :class="link.class" :title="link.label">
               <Icon :icon="`${link.icon}`" />
+
+              <span class="act-background"></span>
             </nuxtLink>
           </li>
         </ul>

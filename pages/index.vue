@@ -6,6 +6,37 @@
       </div>
 
       <div class="main-content">
+        <section class="quick-links">
+          <nav>
+            <ul>
+              <li>
+                <nuxtLink to="/">
+                  <Icon icon="calendar-mark-bold-duotone" />
+                  <span>Musiques du jour</span>
+                </nuxtLink>
+              </li>
+              <li class="primary">
+                <nuxtLink to="/">
+                  <Icon icon="music-notes-bold-duotone" />
+                  <span>Mes musiques</span>
+                </nuxtLink>
+              </li>
+              <li class="secondary">
+                <nuxtLink to="/">
+                  <Icon icon="bookmark-bold-duotone" />
+                  <span>Mes favoris</span>
+                </nuxtLink>
+              </li>
+              <li class="third">
+                <nuxtLink to="/">
+                  <Icon icon="user-id-bold-duotone" />
+                  <span>Mon profil</span>
+                </nuxtLink>
+              </li>
+            </ul>
+          </nav>
+        </section>
+
         <div class="glass">
           <p>
             Lorem ipsum dolor, sit amet consectetur adipisicing elit. Saepe cum
@@ -23,77 +54,43 @@
           </p>
         </div>
 
-        <div class="flex">
-          <section>
-            <h2>Espace personnel</h2>
-            <nav>
-              <ul>
-                <li class="primary">
-                  <nuxtLink to="/">
-                    <Icon icon="music-notes-bold-duotone" />
-                    <span>Gérer mes musiques</span>
-                  </nuxtLink>
-                </li>
-                <li class="secondary">
-                  <nuxtLink to="/">
-                    <Icon icon="bookmark-bold-duotone" />
-                    <span>Gérer mes favoris</span>
-                  </nuxtLink>
-                </li>
-                <li class="third">
-                  <nuxtLink to="/">
-                    <Icon icon="user-id-bold-duotone" />
-                    <span>Gérer mon profil</span>
-                  </nuxtLink>
-                </li>
-              </ul>
-            </nav>
-          </section>
-
-          <section>
-            <h2>Autre</h2>
-            <nav>
-              <ul>
-                <li>
-                  <nuxtLink to="/">
-                    <Icon icon="calendar-mark-bold-duotone" />
-                    <span>Musiques du jour</span>
-                  </nuxtLink>
-                </li>
-                <li>
-                  <nuxtLink to="/">
-                    <Icon icon="calendar-bold-duotone" />
-                    <span>Calendrier</span>
-                  </nuxtLink>
-                </li>
-                <li>
-                  <nuxtLink to="/">
-                    <Icon icon="users-group-rounded-bold-duotone" />
-                    <span>Participants</span>
-                  </nuxtLink>
-                </li>
-                <li>
-                  <nuxtLink to="/">
-                    <Icon icon="user-id-bold-duotone" />
-                    <span>FAQ</span>
-                  </nuxtLink>
-                </li>
-                <li>
-                  <nuxtLink to="/">
-                    <Icon icon="bug-bold-duotone" />
-                    <span>Reporter un bugg</span>
-                  </nuxtLink>
-                </li>
-                <li>
-                  <nuxtLink to="/">
-                    <Icon icon="power-bold-duotone" />
-                    <span>Se déconnecter</span>
-                  </nuxtLink>
-                </li>
-              </ul>
-            </nav>
-          </section>
-        </div>
+        <section>
+          <h2>Autre</h2>
+          <nav>
+            <ul>
+              <li>
+                <nuxtLink to="/">
+                  <Icon icon="calendar-bold-duotone" />
+                  <span>Calendrier</span>
+                </nuxtLink>
+              </li>
+              <li>
+                <nuxtLink to="/">
+                  <Icon icon="users-group-rounded-bold-duotone" />
+                  <span>Participants</span>
+                </nuxtLink>
+              </li>
+              <li>
+                <nuxtLink to="/">
+                  <Icon icon="user-id-bold-duotone" />
+                  <span>FAQ</span>
+                </nuxtLink>
+              </li>
+              <li>
+                <nuxtLink to="/">
+                  <Icon icon="bug-bold-duotone" />
+                  <span>Reporter un bugg</span>
+                </nuxtLink>
+              </li>
+              <li>
+                <nuxtLink to="/">
+                  <Icon icon="power-bold-duotone" />
+                  <span>Se déconnecter</span>
+                </nuxtLink>
+              </li>
+            </ul>
+          </nav>
+        </section>
       </div>
     </main>
   </div>

@@ -1,35 +1,68 @@
 html {
+  /* Base */
   --color-light: #ffffff;
-  --color-dark: #2b1b14;
+  --color-dark: #120809;
 
   --color-shade-light: light-dark(var(--color-light), var(--color-dark));
   --color-shade-dark: light-dark(var(--color-dark), var(--color-light));
 
-  @for $i from 1 through 9 {
-    $percent: $i * 10%;
-    --color-light-t#{$i}0: color-mix(
+  /* Noël - backgrounds (vraie ambiance) */
+  --bg-main: light-dark(#f7f9fc, #2f151a);
+  --bg-surface: light-dark(#f0f3f7, #241014);
+  --bg-soft: light-dark(#eef1f5, #1e0d11);
+  --bg-card: light-dark(#ffffff, #1a0c10);
+
+  /* Texte */
+  --text-primary: light-dark(#1b1f24, #f4ede6);
+  --text-secondary: light-dark(#6b7280, #c8b5ae);
+  --text-muted: light-dark(#9aa3af, #9a9aa2);
+
+  /* UI */
+  --border-color: light-dark(#d9dee6, #3a1c21);
+  --focus-ring: light-dark(#3a6ea5, #d4af6a);
+
+  /* SHADOW */
+  --shadow-sm: light-dark(
+    0 4px 12px rgba(0, 0, 0, 0.06),
+    0 8px 20px rgba(0, 0, 0, 0.45)
+  );
+
+  --shadow-md: light-dark(
+    0 8px 24px rgba(0, 0, 0, 0.08),
+    0 10px 30px rgba(0, 0, 0, 0.45)
+  );
+
+  /* Transparent steps (5..95) */
+  @for $i from 1 through 19 {
+    $percent: $i * 5%;
+    $number: $i * 5;
+
+    --color-light-t#{$number}: color-mix(
       in srgb,
       var(--color-light),
       transparent #{$percent}
     );
-    --color-dark-t#{$i}0: color-mix(
+    --color-dark-t#{$number}: color-mix(
       in srgb,
       var(--color-dark),
       transparent #{$percent}
     );
   }
 
+  /* Noël - palette */
   $colors: (
-    "primary": #b02a2a,
-    "secondary": #ca9334,
-    "third": #2f6f4e,
-    "fourth": #9a92c0,
-    "fifth": #7092da,
-    "success": #499c62,
-    "warning": #d19666,
-    "danger": #ac3a3a,
+    "primary": #8e1e2d,
+    "secondary": #b23a48,
+    "third": #be9851,
+    "fourth": #4e7c6f,
 
-    "gold": #ffd700,
+    "success": #2f8f6b,
+    "warning": #e6c76e,
+    "danger": #b42318,
+    "disabled": #d1d5db,
+    "info": #3a6ea5,
+
+    "gold": #c9a24d,
     "silver": #c0c0c0,
     "bronze": #cd7f32,
   );
@@ -37,24 +70,26 @@ html {
   @each $name, $color in $colors {
     --color-#{$name}: #{$color};
 
-    @for $i from 1 through 9 {
-      $percent: $i * 10%;
-      --color-#{$name}-#{$i}0: light-dark(
+    @for $i from 1 through 19 {
+      $percent: $i * 5%;
+      $number: $i * 5;
+
+      --color-#{$name}-#{$number}: light-dark(
         color-mix(in srgb, #{$color} #{$percent}, var(--color-shade-light)),
         color-mix(in srgb, #{$color} #{$percent}, var(--color-shade-dark))
       );
 
-      --color-#{$name}-l#{$i}0: color-mix(
+      --color-#{$name}-l#{$number}: color-mix(
         in srgb,
         #{$color},
         white #{$percent}
       );
-      --color-#{$name}-d#{$i}0: color-mix(
+      --color-#{$name}-d#{$number}: color-mix(
         in srgb,
         #{$color},
         black #{$percent}
       );
-      --color-#{$name}-t#{$i}0: color-mix(
+      --color-#{$name}-t#{$number}: color-mix(
         in srgb,
         #{$color},
         transparent #{$percent}
